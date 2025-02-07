@@ -1,12 +1,13 @@
-import { useState } from 'react'
+import { useReducer, useState } from 'react'
 import { Actions } from './components/Actions/Actions'
 import { DeckDialog } from './components/DeckDialog/DeckDialog'
 import { Hand } from './components/Hand/Hand'
 import { Header } from './components/Header/Header'
 import { Results } from './components/Results/Results'
-import { useGameManager } from './hooks/useGameManager/useGameManager'
+import { gameReducer, initialGameState } from './store/gameReducer/gameReducer'
+
 export function App() {
-  const { gameState, addCardToHand, removeCardFromHand } = useGameManager()
+  const [gameState, dispatch] = useReducer(gameReducer, initialGameState)
   const [deckDialogOpen, setDeckDialogOpen] = useState(false)
   const [activeHand, setActiveHand] = useState(0)
 
@@ -21,20 +22,32 @@ export function App() {
             <Hand
               key={hand.name}
               hand={hand}
-              isWinner={handIndex === 0}
+              isWinner={gameState.winner === handIndex}
               onAddCardClick={() => {
                 setActiveHand(handIndex)
                 setDeckDialogOpen(true)
               }}
-              onCardClick={(card) => removeCardFromHand(handIndex, card)}
+              onCardClick={(card) =>
+                dispatch({
+                  type: 'REMOVE_CARD_FROM_HAND',
+                  handIndex,
+                  card,
+                })
+              }
             />
           ))}
         </div>
 
-        <Results />
+        {gameState.phase === 'results' && (
+          <Results winner={gameState.winner} hands={gameState.hands} />
+        )}
       </main>
 
-      <Actions onCompareHandsClick={() => {}} onResetClick={() => {}} />
+      <Actions
+        onCompareHandsClick={() => dispatch({ type: 'EVALUATE_HANDS' })}
+        onResetClick={() => dispatch({ type: 'RESET_GAME' })}
+        gamePhase={gameState.phase}
+      />
 
       <DeckDialog
         open={deckDialogOpen}
@@ -42,7 +55,13 @@ export function App() {
         cards={gameState.deck}
         selectedCards={gameState.hands[activeHand].cards}
         title={`Select cards for ${gameState.hands[activeHand].name}`}
-        onCardClick={(card) => addCardToHand(activeHand, card)}
+        onCardClick={(card) =>
+          dispatch({
+            type: 'ADD_CARD_TO_HAND',
+            handIndex: activeHand,
+            card,
+          })
+        }
       />
     </div>
   )

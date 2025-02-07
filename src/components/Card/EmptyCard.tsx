@@ -1,3 +1,5 @@
+import { MdAddCircleOutline } from 'react-icons/md'
+
 interface Props {
   onClick: VoidFunction
 }
@@ -5,10 +7,15 @@ interface Props {
 export function EmptyCard({ onClick }: Props) {
   return (
     <button
-      className="w-20 h-32 border-2 border-dashed border-gray-400 rounded-lg flex items-center justify-center cursor-pointer hover:border-white transition-all"
+      className="w-20 h-32 border-2 border-dashed border-gray-400 rounded-lg flex flex-col items-center justify-center gap-1 cursor-pointer hover:border-white transition-colors group"
       onClick={onClick}
     >
-      <span className="text-gray-300">+</span>
+      <span className="text-gray-300 group-hover:text-white transition-colors">
+        <MdAddCircleOutline />
+      </span>
+      <span className="text-xs font-medium text-gray-300 group-hover:text-white transition-colors">
+        Add Card
+      </span>
     </button>
   )
 }

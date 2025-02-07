@@ -4,6 +4,7 @@ import { Hand as HandType } from '@/types/hand'
 import { cn } from '@/utils/cn'
 import { Card } from '../Card/Card'
 import { EmptyCard } from '../Card/EmptyCard'
+import { CrownIcon } from '../icons/CrownIcon'
 
 interface Props {
   hand: HandType
@@ -24,7 +25,7 @@ export function Hand({ hand, onCardClick, onAddCardClick, isWinner }: Props) {
     >
       <h2 className="text-xl font-semibold mb-4 text-amber-400 flex items-center gap-2">
         {hand.name}
-        {isWinner && <span className="text-2xl">👑</span>}
+        {isWinner && <CrownIcon className="w-5 h-5" />}
       </h2>
 
       <div className="flex flex-wrap gap-2 mb-6 min-h-[120px]">
@@ -41,23 +42,12 @@ export function Hand({ hand, onCardClick, onAddCardClick, isWinner }: Props) {
           <EmptyCard onClick={onAddCardClick} />
         )}
       </div>
+
+      {hand.rank && (
+        <div className="text-sm text-gray-400">
+          Current Hand: <span className="text-amber-400">{hand.rank.name}</span>
+        </div>
+      )}
     </div>
-
-    // <div>
-    //   <h3>{hand.name}</h3>
-    //   <div className="flex flex-wrap gap-2">
-    //     {hand.cards.map((card) => (
-    //       <Card
-    //         key={card.value}
-    //         card={card}
-    //         onClick={() => onCardClick(card)}
-    //       />
-    //     ))}
-
-    //     {hand.cards.length < HAND_SIZE && (
-    //       <button onClick={onAddCardClick}>Add Card</button>
-    //     )}
-    //   </div>
-    // </div>
   )
 }

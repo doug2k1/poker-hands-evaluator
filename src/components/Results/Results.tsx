@@ -1,14 +1,31 @@
-export function Results() {
+import { Hand } from '@/types/hand'
+import { TrophyIcon } from '../icons/TrophyIcon'
+
+interface Props {
+  winner: number | null
+  hands: Hand[]
+}
+
+export function Results({ winner, hands }: Props) {
+  const winnerHand = winner !== null ? hands[winner] : null
+
   return (
     <div className="mb-8 text-center">
-      <div className="bg-gradient-to-r from-amber-500/10 via-amber-500/20 to-amber-500/10 rounded-lg p-8 inline-block min-w-[300px]">
+      <div className="bg-teal-900 rounded-lg p-8 inline-block min-w-[300px]">
+        {winnerHand && <TrophyIcon className="w-6 h-6 inline-block mb-2" />}
+
         <h2 className="text-2xl font-bold text-amber-500 mb-2">
-          Hand 1 Wins! 🏆
+          {winnerHand ? <>{winnerHand?.name} Wins!</> : "It's a tie!"}
         </h2>
-        <p className="text-gray-400">
-          with a{' '}
-          <span className="text-amber-500 font-semibold">Royal Flush</span>
-        </p>
+
+        {winnerHand && (
+          <p className="text-gray-400">
+            with a{' '}
+            <span className="text-amber-500 font-semibold">
+              {winnerHand?.rank?.name}
+            </span>
+          </p>
+        )}
       </div>
     </div>
   )

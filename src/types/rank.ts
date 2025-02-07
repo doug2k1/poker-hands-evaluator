@@ -9,6 +9,6 @@ type RankNames =
 
 export interface Rank {
   name: RankNames
-  mainRank: number
-  secondaryRank: number
+  score: number
+  highCards: number[]
 }

@@ -1,30 +1,28 @@
+import { GamePhase } from '@/types/game'
+import { Button } from './Button'
+
 interface Props {
   onCompareHandsClick: () => void
   onResetClick: () => void
-  disabled?: boolean
+  gamePhase: GamePhase
 }
 
 export function Actions({
   onCompareHandsClick,
   onResetClick,
-  disabled = false,
+  gamePhase,
 }: Props) {
   return (
     <footer className="flex justify-center gap-4">
-      <button
-        className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-colors cursor-pointer"
-        disabled={disabled}
-        onClick={onCompareHandsClick}
-      >
-        Compare Hands
-      </button>
-      <button
-        className="bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-8 rounded-lg transition-colors cursor-pointer"
-        disabled={disabled}
-        onClick={onResetClick}
-      >
+      {gamePhase === 'evaluation' && (
+        <Button onClick={onCompareHandsClick} primary>
+          Compare Hands
+        </Button>
+      )}
+
+      <Button onClick={onResetClick} primary={gamePhase === 'results'}>
         Reset
-      </button>
+      </Button>
     </footer>
   )
 }
