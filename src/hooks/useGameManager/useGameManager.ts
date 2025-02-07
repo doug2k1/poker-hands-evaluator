@@ -36,8 +36,10 @@ export function useGameManager() {
       hands: prev.hands.map((hand, index) =>
         index === handIndex ? { ...hand, cards: [...hand.cards, card] } : hand,
       ),
-      deck: prev.deck.filter(
-        (c) => c.value !== card.value || c.suit !== card.suit,
+      deck: prev.deck.map((c) =>
+        c.value === card.value && c.suit === card.suit
+          ? { ...c, disabled: true }
+          : c,
       ),
     }))
   }
@@ -56,7 +58,11 @@ export function useGameManager() {
             }
           : hand,
       ),
-      deck: [...prev.deck, card],
+      deck: prev.deck.map((c) =>
+        c.value === card.value && c.suit === card.suit
+          ? { ...c, disabled: false }
+          : c,
+      ),
     }))
   }
 

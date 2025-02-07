@@ -19,4 +19,5 @@ export interface Card {
   value: CardValue
   suit: CardSuit
   rank: number
+  disabled?: boolean
 }

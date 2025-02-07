@@ -16,7 +16,7 @@ export function Hand({ hand, onCardClick, onAddCardClick, isWinner }: Props) {
   return (
     <div
       className={cn(
-        'bg-teal-900 rounded-xl p-6 border-2 transition-all duration-300',
+        'bg-teal-900 rounded-xl p-6 border-2',
         isWinner
           ? 'border-amber-500 shadow-lg shadow-amber-500/20 scale-[1.02]'
           : 'border-transparent',
@@ -33,6 +33,7 @@ export function Hand({ hand, onCardClick, onAddCardClick, isWinner }: Props) {
             key={`${card.value}-${card.suit}`}
             card={card}
             onClick={() => onCardClick(card)}
+            removable
           />
         ))}
 

@@ -1,0 +1,76 @@
+import { HAND_SIZE } from '@/services/constants'
+import { Card as CardType } from '@/types/card'
+import {
+  CloseButton,
+  Dialog,
+  DialogBackdrop,
+  DialogPanel,
+  DialogTitle,
+} from '@headlessui/react'
+import { useEffect } from 'react'
+import { FaCircleXmark } from 'react-icons/fa6'
+import { Card } from '../Card/Card'
+
+interface Props {
+  open: boolean
+  onClose: () => void
+  cards: CardType[]
+  selectedCards: CardType[]
+  title: string
+  onCardClick: (card: CardType) => void
+}
+
+export function DeckDialog({
+  open,
+  onClose,
+  cards,
+  selectedCards,
+  title,
+  onCardClick,
+}: Props) {
+  useEffect(() => {
+    if (selectedCards.length >= HAND_SIZE) {
+      onClose()
+    }
+  }, [onClose, selectedCards])
+
+  return (
+    <Dialog
+      open={open}
+      as="div"
+      className="relative z-10 focus:outline-none"
+      onClose={onClose}
+    >
+      <DialogBackdrop className="fixed inset-0 bg-black/40" />
+      <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
+        <div className="flex min-h-full items-center justify-center p-4">
+          <DialogPanel
+            transition
+            className="relative w-full rounded-xl bg-teal-900 p-6 duration-300 ease-out data-[closed]:transform-[scale(95%)] data-[closed]:opacity-0"
+          >
+            <DialogTitle
+              as="h3"
+              className="mb-6 text-center text-2xl font-bold text-amber-400"
+            >
+              {title}
+            </DialogTitle>
+
+            <CloseButton className="absolute top-4 right-4 cursor-pointer">
+              <FaCircleXmark className="w-6 h-6 text-white" />
+            </CloseButton>
+
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(80px,1fr))] gap-2">
+              {cards.map((card) => (
+                <Card
+                  key={`${card.value}-${card.suit}`}
+                  card={card}
+                  onClick={() => onCardClick(card)}
+                />
+              ))}
+            </div>
+          </DialogPanel>
+        </div>
+      </div>
+    </Dialog>
+  )
+}
