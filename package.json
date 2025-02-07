@@ -1,5 +1,8 @@
 {
   "name": "poker-hands-evaluator",
+  "author": {
+    "name": "Douglas Matoso"
+  },
   "private": true,
   "version": "0.0.0",
   "type": "module",

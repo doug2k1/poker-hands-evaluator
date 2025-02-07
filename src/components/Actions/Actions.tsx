@@ -13,7 +13,7 @@ export function Actions({
   gamePhase,
 }: Props) {
   return (
-    <footer className="flex justify-center gap-4">
+    <div className="flex justify-center gap-4">
       {gamePhase === 'evaluation' && (
         <Button onClick={onCompareHandsClick} primary>
           Compare Hands
@@ -23,6 +23,6 @@ export function Actions({
       <Button onClick={onResetClick} primary={gamePhase === 'results'}>
         Reset
       </Button>
-    </footer>
+    </div>
   )
 }

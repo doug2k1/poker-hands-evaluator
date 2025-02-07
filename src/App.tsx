@@ -1,6 +1,7 @@
 import { useReducer, useState } from 'react'
 import { Actions } from './components/Actions/Actions'
 import { DeckDialog } from './components/DeckDialog/DeckDialog'
+import { Footer } from './components/Footer/Footer'
 import { Hand } from './components/Hand/Hand'
 import { Header } from './components/Header/Header'
 import { Results } from './components/Results/Results'
@@ -12,10 +13,10 @@ export function App() {
   const [activeHand, setActiveHand] = useState(0)
 
   return (
-    <div className="max-w-6xl mx-auto">
+    <div>
       <Header />
 
-      <main>
+      <main className="max-w-6xl mx-auto">
         {/* Hands */}
         <div className="grid md:grid-cols-2 gap-8 mb-8">
           {gameState.hands.map((hand, handIndex) => (
@@ -48,6 +49,8 @@ export function App() {
         onResetClick={() => dispatch({ type: 'RESET_GAME' })}
         gamePhase={gameState.phase}
       />
+
+      <Footer />
 
       <DeckDialog
         open={deckDialogOpen}
