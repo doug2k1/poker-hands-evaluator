@@ -17,7 +17,13 @@ const cardValues: CardValue[] = [
 ]
 
 const cardSuits: CardSuit[] = ['H', 'D', 'C', 'S']
-const cardRankMap = new Map(cardValues.map((value, index) => [value, index]))
+const cardRankMap = cardValues.reduce(
+  (acc, value, index) => ({
+    ...acc,
+    [value]: index + 2,
+  }),
+  {} as Record<CardValue, number>,
+)
 
 // Create a card
 export function createCard({
@@ -30,7 +36,7 @@ export function createCard({
   return {
     value,
     suit,
-    rank: cardRankMap.get(value)!,
+    rank: cardRankMap[value],
   }
 }
 
