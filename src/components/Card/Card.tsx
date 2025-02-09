@@ -18,6 +18,7 @@ export function Card({ card, onClick, removable = false }: Props) {
       )}
       onClick={() => onClick(card)}
       disabled={card.disabled}
+      data-testid={`card-${card.value}-${card.suit}`}
     >
       <CardSuit suit={card.suit} />
       <span className="text-2xl font-bold">{card.value}</span>

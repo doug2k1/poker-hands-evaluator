@@ -35,6 +35,7 @@ export function App() {
                   card,
                 })
               }
+              data-testid={`hand-${handIndex}`}
             />
           ))}
         </div>

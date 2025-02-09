@@ -10,7 +10,7 @@ export function Results({ winner, hands }: Props) {
   const winnerHand = winner !== null ? hands[winner] : null
 
   return (
-    <div className="mb-8 text-center">
+    <div className="mb-8 text-center" data-testid="results">
       <div className="bg-teal-900 rounded-lg p-8 inline-block min-w-[300px]">
         {winnerHand && (
           <TrophyIcon
