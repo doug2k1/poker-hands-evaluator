@@ -100,6 +100,10 @@ npm run test:e2e:run
 
 4. **Card Selection UX**: Creating an intuitive interface for card selection while preventing invalid states (duplicate cards, incorrect hand sizes).
 
+## Deployment
+
+The app is deployed to Netlify automatically when a PR is merged into the main branch.
+
 ## Future Improvements
 
 - Deal random cards
@@ -107,3 +111,4 @@ npm run test:e2e:run
 - Improve styles (shadows, gradients, etc.)
 - Better animations (Motion library)
 - Code-split the deck dialog component to reduce the initial bundle size
+- Add CI pipeline with tests and linting
