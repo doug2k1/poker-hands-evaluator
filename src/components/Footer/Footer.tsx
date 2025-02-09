@@ -7,7 +7,7 @@ export function Footer() {
           href="https://www.matoso.dev"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-amber-400 hover:underline"
+          className="text-amber-400 underline hover:no-underline"
         >
           Douglas Matoso
         </a>{' '}
@@ -16,7 +16,7 @@ export function Footer() {
           href="https://github.com/doug2k1/poker-hands-evaluator"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-amber-400 hover:underline"
+          className="text-amber-400 underline hover:no-underline"
         >
           GitHub
         </a>

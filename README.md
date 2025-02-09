@@ -2,9 +2,9 @@
 
 Web application that allows users to compare two poker hands and determine the winner based on standard poker hand rankings. Built with React, TypeScript, and Tailwind CSS.
 
-## Live Demo
+Live demo: [https://poker-hands-evaluator.netlify.app](https://poker-hands-evaluator.netlify.app)
 
-Visit the application at [https://poker-hands-evaluator.netlify.app](https://poker-hands-evaluator.netlify.app)
+![Screenshot of Poker Hands Evaluator](https://poker-hands-evaluator.netlify.app/screenshot.png)
 
 ## Features
 
