@@ -1,4 +1,4 @@
-import { HAND_SIZE } from '@/services/constants'
+import { HAND_SIZE } from '@/constants'
 import { Card as CardType } from '@/types/card'
 import {
   CloseButton,

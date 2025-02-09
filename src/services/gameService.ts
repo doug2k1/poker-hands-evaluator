@@ -1,4 +1,6 @@
+import { HAND_SIZE } from '@/constants'
 import { Card, CardSuit, CardValue } from '@/types/card'
+import { Hand } from '@/types/hand'
 
 const cardValues: CardValue[] = [
   '2',
@@ -45,4 +47,9 @@ export function createDeck(): Card[] {
   return cardSuits.flatMap((suit) =>
     cardValues.map((value) => createCard({ value, suit })),
   )
+}
+
+// Check if all hands are full
+export const areHandsFull = (hands: Hand[]): boolean => {
+  return hands.every((hand) => hand.cards.length >= HAND_SIZE)
 }

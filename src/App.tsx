@@ -1,11 +1,11 @@
+import { Actions } from '@/components/Actions/Actions'
+import { DeckDialog } from '@/components/DeckDialog/DeckDialog'
+import { Footer } from '@/components/Footer/Footer'
+import { Hand } from '@/components/Hand/Hand'
+import { Header } from '@/components/Header/Header'
+import { Results } from '@/components/Results/Results'
+import { gameReducer, initialGameState } from '@/store/gameReducer'
 import { useReducer, useState } from 'react'
-import { Actions } from './components/Actions/Actions'
-import { DeckDialog } from './components/DeckDialog/DeckDialog'
-import { Footer } from './components/Footer/Footer'
-import { Hand } from './components/Hand/Hand'
-import { Header } from './components/Header/Header'
-import { Results } from './components/Results/Results'
-import { gameReducer, initialGameState } from './store/gameReducer/gameReducer'
 
 export function App() {
   const [gameState, dispatch] = useReducer(gameReducer, initialGameState)

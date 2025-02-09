@@ -1,4 +1,4 @@
-import { HAND_SIZE } from '@/services/constants'
+import { HAND_SIZE } from '@/constants'
 import type { Card as CardType } from '@/types/card'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'

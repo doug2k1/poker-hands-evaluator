@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createCard, createDeck } from './gameService'
+import { areHandsFull, createCard, createDeck } from './gameService'
 
 describe('gameService', () => {
   describe('createCard', () => {
@@ -66,6 +66,40 @@ describe('gameService', () => {
         deck.map((card) => `${card.value}${card.suit}`),
       )
       expect(uniqueCards.size).toBe(52)
+    })
+  })
+
+  describe('areHandsFull', () => {
+    it('should return true when all hands have 5 cards', () => {
+      const hands = [
+        {
+          name: 'Hand 1',
+          cards: Array(5).fill(createCard({ value: 'A', suit: 'H' })),
+          rank: null,
+        },
+        {
+          name: 'Hand 2',
+          cards: Array(5).fill(createCard({ value: 'K', suit: 'D' })),
+          rank: null,
+        },
+      ]
+      expect(areHandsFull(hands)).toBe(true)
+    })
+
+    it('should return false when any hand has less than 5 cards', () => {
+      const hands = [
+        {
+          name: 'Hand 1',
+          cards: Array(5).fill(createCard({ value: 'A', suit: 'H' })),
+          rank: null,
+        },
+        {
+          name: 'Hand 2',
+          cards: Array(3).fill(createCard({ value: 'K', suit: 'D' })),
+          rank: null,
+        },
+      ]
+      expect(areHandsFull(hands)).toBe(false)
     })
   })
 })
