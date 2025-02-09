@@ -1,7 +1,9 @@
 import { Card } from '@/types/card'
 import { Rank } from '@/types/rank'
 
-// count occurrences of each card value
+/**
+ * Count occurrences of each card value
+ */
 function getValueCounts(cards: Card[]): Record<number, number> {
   const counts: Record<number, number> = {}
 
@@ -12,14 +14,18 @@ function getValueCounts(cards: Card[]): Record<number, number> {
   return counts
 }
 
-// check if all cards are of the same suit
+/**
+ * Check if all cards are of the same suit
+ */
 function isSameSuit(cards: Card[]): boolean {
   const firstSuit = cards[0].suit
 
   return cards.every((card) => card.suit === firstSuit)
 }
 
-// check if cards form a straight
+/**
+ * Check if cards form a straight
+ */
 function isStraight(cards: Card[]): boolean {
   const ranks = cards.map((card) => card.rank).sort((a, b) => a - b)
 
@@ -32,7 +38,9 @@ function isStraight(cards: Card[]): boolean {
   return ranks.every((rank, i) => i === 0 || rank === ranks[i - 1] + 1)
 }
 
-// evaluate a hand of cards
+/**
+ * Evaluate a hand of cards
+ */
 export function evaluateHand(cards: Card[]): Rank {
   if (cards.length !== 5) {
     throw Error('Hand must contain exactly 5 cards')
@@ -152,6 +160,10 @@ export function evaluateHand(cards: Card[]): Rank {
   }
 }
 
+/**
+ * Compare two ranks
+ * @returns: > 0 if rank1 is better, < 0 if rank2 is better, 0 if they are equal
+ */
 export function compareRanks(rank1: Rank, rank2: Rank): number {
   if (rank1.score !== rank2.score) {
     return rank1.score - rank2.score
@@ -164,5 +176,5 @@ export function compareRanks(rank1: Rank, rank2: Rank): number {
     }
   }
 
-  return 0 // hands are equal
+  return 0
 }

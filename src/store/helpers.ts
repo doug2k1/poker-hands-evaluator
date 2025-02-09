@@ -5,10 +5,16 @@ import { GamePhase } from '@/types/game'
 import { Hand } from '@/types/hand'
 import { GameState } from './gameReducer'
 
+/**
+ * Determine the game phase based on the number of cards in each hand
+ */
 export const determineGamePhase = (hands: Hand[]): GamePhase => {
   return areHandsFull(hands) ? 'evaluation' : 'card-selection'
 }
 
+/**
+ * Add a card to a hand and disable it in the deck
+ */
 export const addCardToHand = (
   state: GameState,
   handIndex: number,
@@ -31,6 +37,9 @@ export const addCardToHand = (
   }
 }
 
+/**
+ * Remove a card from a hand and enable it in the deck
+ */
 export const removeCardFromHand = (
   state: GameState,
   handIndex: number,
@@ -60,6 +69,9 @@ export const removeCardFromHand = (
   }
 }
 
+/**
+ * Evaluate the game result, updating the hands, winner and phase
+ */
 export const evaluateGameResult = (
   hands: Hand[],
 ): Pick<GameState, 'hands' | 'winner' | 'phase'> => {

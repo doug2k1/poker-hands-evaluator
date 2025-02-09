@@ -6,7 +6,7 @@ import {
   addCardToHand,
   evaluateGameResult,
   removeCardFromHand,
-} from './selectors'
+} from './helpers'
 
 export interface GameState {
   phase: GamePhase

@@ -8,9 +8,9 @@ import {
   determineGamePhase,
   evaluateGameResult,
   removeCardFromHand,
-} from './selectors'
+} from './helpers'
 
-describe('selectors', () => {
+describe('Game Reducer helpers', () => {
   describe('determineGamePhase', () => {
     it('should return evaluation when all hands are full', () => {
       const hands: Hand[] = [

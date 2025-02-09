@@ -27,7 +27,9 @@ const cardRankMap = cardValues.reduce(
   {} as Record<CardValue, number>,
 )
 
-// Create a card
+/**
+ * Create a card
+ */
 export function createCard({
   value,
   suit,
@@ -42,14 +44,18 @@ export function createCard({
   }
 }
 
-// Create a deck of 52 cards
+/**
+ * Create a deck of 52 cards
+ */
 export function createDeck(): Card[] {
   return cardSuits.flatMap((suit) =>
     cardValues.map((value) => createCard({ value, suit })),
   )
 }
 
-// Check if all hands are full
+/**
+ * Check if all hands are full
+ */
 export const areHandsFull = (hands: Hand[]): boolean => {
   return hands.every((hand) => hand.cards.length >= HAND_SIZE)
 }
