@@ -12,6 +12,9 @@ Live demo: [https://poker-hands-evaluator.netlify.app](https://poker-hands-evalu
 - Responsive design that works on both desktop and mobile devices
 - Visualization of winning hands and rankings
 - Comprehensive test coverage with both unit and E2E tests
+- Perfect Lighthouse scores on Performance, Accessibility, and Best Practices audits
+
+![Lighthouse scores](https://poker-hands-evaluator.netlify.app/lighthouse.png)
 
 ## Getting Started
 
@@ -103,3 +106,4 @@ npm run test:e2e:run
 - Display current hand cards (miniatures) on the card selection modal
 - Improve styles (shadows, gradients, etc.)
 - Better animations (Motion library)
+- Code-split the deck dialog component to reduce the initial bundle size
