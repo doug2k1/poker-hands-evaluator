@@ -10,6 +10,15 @@ export function Footer() {
           className="text-amber-400 hover:underline"
         >
           Douglas Matoso
+        </a>{' '}
+        - Source code on{' '}
+        <a
+          href="https://github.com/doug2k1/poker-hands-evaluator"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-amber-400 hover:underline"
+        >
+          GitHub
         </a>
       </p>
     </footer>
