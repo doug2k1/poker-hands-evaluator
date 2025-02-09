@@ -14,7 +14,8 @@ export function Card({ card, onClick, removable = false }: Props) {
       className={cn(
         'relative w-20 h-32 bg-white rounded-lg text-black flex flex-col items-center justify-between p-2 group',
         card.disabled && 'opacity-30',
-        !card.disabled && 'hover:rotate-5 cursor-pointer transition-transform',
+        !card.disabled &&
+          'hover:translate-y-[-5px] cursor-pointer transition-transform',
       )}
       onClick={() => onClick(card)}
       disabled={card.disabled}

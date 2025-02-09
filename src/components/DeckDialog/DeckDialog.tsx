@@ -42,12 +42,12 @@ export function DeckDialog({
       onClose={onClose}
     >
       <DialogBackdrop className="fixed inset-0 bg-black/40" />
-      <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
-        <div className="flex min-h-full items-center justify-center p-4">
-          <DialogPanel
-            transition
-            className="relative w-full rounded-xl bg-teal-900 p-6 duration-300 ease-out data-[closed]:transform-[scale(95%)] data-[closed]:opacity-0"
-          >
+      <div className="fixed inset-0 z-10 w-screen max-h-screen p-4">
+        <DialogPanel
+          transition
+          className="flex flex-col w-full max-h-full rounded-xl bg-teal-900 p-6 duration-300 ease-out data-[closed]:transform-[scale(95%)] data-[closed]:opacity-0"
+        >
+          <div className="flex justify-between items-start">
             <DialogTitle
               as="h3"
               className="mb-6 text-center text-2xl font-bold text-amber-400"
@@ -55,13 +55,12 @@ export function DeckDialog({
               {title}
             </DialogTitle>
 
-            <CloseButton
-              className="absolute top-4 right-4 cursor-pointer"
-              aria-label="Close"
-            >
+            <CloseButton className="cursor-pointer" aria-label="Close">
               <FaCircleXmark className="w-6 h-6 text-white" />
             </CloseButton>
+          </div>
 
+          <div className="flex-1 overflow-y-auto">
             <div
               className="grid grid-cols-[repeat(auto-fill,minmax(80px,1fr))] gap-2"
               data-testid="deck-dialog-cards"
@@ -74,8 +73,8 @@ export function DeckDialog({
                 />
               ))}
             </div>
-          </DialogPanel>
-        </div>
+          </div>
+        </DialogPanel>
       </div>
     </Dialog>
   )
