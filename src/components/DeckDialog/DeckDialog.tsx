@@ -55,11 +55,17 @@ export function DeckDialog({
               {title}
             </DialogTitle>
 
-            <CloseButton className="absolute top-4 right-4 cursor-pointer">
+            <CloseButton
+              className="absolute top-4 right-4 cursor-pointer"
+              aria-label="Close"
+            >
               <FaCircleXmark className="w-6 h-6 text-white" />
             </CloseButton>
 
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(80px,1fr))] gap-2">
+            <div
+              className="grid grid-cols-[repeat(auto-fill,minmax(80px,1fr))] gap-2"
+              data-testid="deck-dialog-cards"
+            >
               {cards.map((card) => (
                 <Card
                   key={`${card.value}-${card.suit}`}

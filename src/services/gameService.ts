@@ -40,20 +40,6 @@ export function createCard({
   }
 }
 
-// Sort cards by suit and rank
-export function sortCards(cards: Card[]): Card[] {
-  return cards.sort((a, b) => {
-    const aSuitWeight = cardSuits.indexOf(a.suit)
-    const bSuitWeight = cardSuits.indexOf(b.suit)
-
-    if (aSuitWeight === bSuitWeight) {
-      return a.rank - b.rank
-    }
-
-    return aSuitWeight - bSuitWeight
-  })
-}
-
 // Create a deck of 52 cards
 export function createDeck(): Card[] {
   return cardSuits.flatMap((suit) =>

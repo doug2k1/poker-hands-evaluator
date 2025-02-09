@@ -12,7 +12,12 @@ export function Results({ winner, hands }: Props) {
   return (
     <div className="mb-8 text-center">
       <div className="bg-teal-900 rounded-lg p-8 inline-block min-w-[300px]">
-        {winnerHand && <TrophyIcon className="w-6 h-6 inline-block mb-2" />}
+        {winnerHand && (
+          <TrophyIcon
+            className="w-6 h-6 inline-block mb-2"
+            data-testid="trophy-icon"
+          />
+        )}
 
         <h2 className="text-2xl font-bold text-amber-500 mb-2">
           {winnerHand ? <>{winnerHand?.name} Wins!</> : "It's a tie!"}
