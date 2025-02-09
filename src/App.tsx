@@ -16,7 +16,7 @@ export function App() {
     <div>
       <Header />
 
-      <main className="max-w-6xl mx-auto">
+      <main className="max-w-5xl mx-auto">
         {/* Hands */}
         <div className="grid md:grid-cols-2 gap-8 mb-8">
           {gameState.hands.map((hand, handIndex) => (

@@ -33,7 +33,7 @@ export function Hand({
     >
       <h2 className="text-xl font-semibold mb-4 text-amber-400 flex items-center gap-2">
         {hand.name}
-        {isWinner && <CrownIcon className="w-5 h-5" />}
+        {isWinner && <CrownIcon className="w-5 h-5" data-testid="crown-icon" />}
       </h2>
 
       <div className="flex flex-wrap gap-2 mb-6 min-h-[120px]">

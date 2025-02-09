@@ -14,7 +14,7 @@ export function EmptyCard({ onClick }: Props) {
         <MdAddCircleOutline />
       </span>
       <span className="text-xs font-medium text-gray-300 group-hover:text-white transition-colors">
-        Add Card
+        Add Cards
       </span>
     </button>
   )

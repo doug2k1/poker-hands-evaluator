@@ -62,7 +62,7 @@ export function DeckDialog({
 
           <div className="flex-1 overflow-y-auto">
             <div
-              className="grid grid-cols-[repeat(auto-fill,minmax(80px,1fr))] gap-2"
+              className="grid grid-cols-[repeat(auto-fill,minmax(80px,1fr))] gap-2 py-4"
               data-testid="deck-dialog-cards"
             >
               {cards.map((card) => (

@@ -5,13 +5,13 @@ describe('App', () => {
 
   it('should allow selecting cards for both hands and compare them', () => {
     // Verify initial state
-    cy.findByRole('heading', { name: 'Poker Hand Evaluator' }).should('exist')
+    cy.findByRole('heading', { name: 'Poker Hands Evaluator' }).should('exist')
     cy.findByText('Compare two poker hands to find the winner').should('exist')
     cy.findByTestId('results').should('not.exist')
 
     // Select cards for Hand 1
     cy.findByTestId('hand-0').within(() => {
-      cy.findByRole('button', { name: 'Add Card' }).click()
+      cy.findByRole('button', { name: 'Add Cards' }).click()
     })
     cy.findByText('Select cards for Hand 1').should('exist')
     cy.findByTestId('deck-dialog-cards').within(() => {
@@ -26,7 +26,7 @@ describe('App', () => {
 
     // Select cards for Hand 2
     cy.findByTestId('hand-1').within(() => {
-      cy.findByRole('button', { name: 'Add Card' }).click()
+      cy.findByRole('button', { name: 'Add Cards' }).click()
     })
     cy.findByText('Select cards for Hand 2').should('exist')
     cy.findByTestId('deck-dialog-cards').within(() => {
@@ -53,14 +53,14 @@ describe('App', () => {
     cy.findByRole('button', { name: 'Reset' }).click()
 
     // Verify game was reset
-    cy.findAllByRole('button', { name: 'Add Card' }).should('have.length', 2)
+    cy.findAllByRole('button', { name: 'Add Cards' }).should('have.length', 2)
     cy.findByTestId('results').should('not.exist')
   })
 
   it('should allow removing cards from hands', () => {
     // Add cards to Hand 1
     cy.findByTestId('hand-0').within(() => {
-      cy.findByRole('button', { name: 'Add Card' }).click()
+      cy.findByRole('button', { name: 'Add Cards' }).click()
     })
     cy.findByTestId('deck-dialog-cards').within(() => {
       cy.findByTestId('card-A-H').click()
@@ -82,7 +82,7 @@ describe('App', () => {
   it('should show a tie when both hands have the same rank', () => {
     // Select Royal Flush in Hearts for Hand 1
     cy.findByTestId('hand-0').within(() => {
-      cy.findByRole('button', { name: 'Add Card' }).click()
+      cy.findByRole('button', { name: 'Add Cards' }).click()
     })
     cy.findByTestId('deck-dialog-cards').within(() => {
       cy.findByTestId('card-A-H').click()
@@ -95,7 +95,7 @@ describe('App', () => {
 
     // Select Royal Flush in Diamonds for Hand 2
     cy.findByTestId('hand-1').within(() => {
-      cy.findByRole('button', { name: 'Add Card' }).click()
+      cy.findByRole('button', { name: 'Add Cards' }).click()
     })
     cy.findByTestId('deck-dialog-cards').within(() => {
       cy.findByTestId('card-A-D').click()
