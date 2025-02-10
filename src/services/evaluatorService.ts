@@ -2,7 +2,22 @@ import { Card } from '@/types/card'
 import { Rank } from '@/types/rank'
 
 /**
+ * Summary of Poker hands:
+ *
+ * 1. Straight Flush: 5 cards in sequence, all of the same suit
+ * 2. Four of a Kind: 4 cards of the same rank
+ * 3. Full House: 3 cards of one rank, 2 cards of another rank
+ * 4. Flush: 5 cards of the same suit, not in sequence
+ * 5. Straight: 5 cards in sequence, not all of the same suit
+ * 6. Three of a Kind: 3 cards of the same rank
+ * 7. Two Pair: 2 cards of one rank, 2 cards of another rank
+ * 8. Pair: 2 cards of the same rank
+ * 9. High Card: none of the above
+ */
+
+/**
  * Count occurrences of each card value
+ * @returns: Object with card values as keys and their counts as values
  */
 function getValueCounts(cards: Card[]): Record<number, number> {
   const counts: Record<number, number> = {}
@@ -25,6 +40,7 @@ function isSameSuit(cards: Card[]): boolean {
 
 /**
  * Check if cards form a straight
+ * @param cards: Array of cards, sorted by rank
  */
 function isStraight(cards: Card[]): boolean {
   const ranks = cards.map((card) => card.rank).sort((a, b) => a - b)
@@ -66,6 +82,7 @@ export function evaluateHand(cards: Card[]): Rank {
     if (valueCounts[rank] === 4) {
       const kicker =
         Object.entries(valueCounts).find(([, count]) => count === 1)?.[0] || '0'
+
       return {
         name: 'Four of a Kind',
         score: 700,
@@ -77,11 +94,13 @@ export function evaluateHand(cards: Card[]): Rank {
   // Full House
   const hasThreeOfKind = Object.values(valueCounts).includes(3)
   const hasPair = Object.values(valueCounts).includes(2)
+
   if (hasThreeOfKind && hasPair) {
     const threeValue =
       Object.entries(valueCounts).find(([, count]) => count === 3)?.[0] || '0'
     const pairValue =
       Object.entries(valueCounts).find(([, count]) => count === 2)?.[0] || '0'
+
     return {
       name: 'Full House',
       score: 600,
@@ -115,6 +134,7 @@ export function evaluateHand(cards: Card[]): Rank {
       .filter(([, count]) => count === 1)
       .map(([value]) => Number(value))
       .sort((a, b) => b - a)
+
     return {
       name: 'Three of a Kind',
       score: 300,
@@ -127,9 +147,11 @@ export function evaluateHand(cards: Card[]): Rank {
     .filter(([, count]) => count === 2)
     .map(([value]) => Number(value))
     .sort((a, b) => b - a)
+
   if (pairs.length === 2) {
     const kicker =
       Object.entries(valueCounts).find(([, count]) => count === 1)?.[0] || '0'
+
     return {
       name: 'Two Pair',
       score: 200,
@@ -145,6 +167,7 @@ export function evaluateHand(cards: Card[]): Rank {
       .filter(([, count]) => count === 1)
       .map(([value]) => Number(value))
       .sort((a, b) => b - a)
+
     return {
       name: 'Pair',
       score: 100,
