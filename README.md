@@ -8,10 +8,10 @@ Live demo: [https://poker-hands-evaluator.netlify.app](https://poker-hands-evalu
 
 ## Features
 
-- Interactive card selection interface
-- Responsive design that works on both desktop and mobile devices
+- Card selection interface
+- Responsive design
 - Visualization of winning hands and rankings
-- Comprehensive test coverage with both unit and E2E tests
+- Test coverage with both unit and E2E tests
 - Perfect Lighthouse scores on Performance, Accessibility, and Best Practices audits
 
 ![Lighthouse scores](https://poker-hands-evaluator.netlify.app/lighthouse.png)
@@ -85,10 +85,9 @@ npm run test:e2e:run
 
 ### Architecture
 
-- **State Management**: Uses React's built-in useReducer for game state management
-- **Component Structure**: Modular components with clear separation of concerns
+- **State Management**: Uses React's built-in `useReducer` for game state management
+- **Component Structure**: Modular components with separation of concerns
 - **Services Layer**: Separate business logic (hand evaluation) from UI components
-- **Type Safety**: Comprehensive TypeScript types for game state and actions
 
 ## Development Challenges
 
@@ -98,7 +97,7 @@ npm run test:e2e:run
 
 3. **Testing Strategy**: Setting up comprehensive testing covering both unit tests for game logic and E2E tests for user interactions.
 
-4. **Card Selection UX**: Creating an intuitive interface for card selection while preventing invalid states (duplicate cards, incorrect hand sizes).
+4. **Card Selection UX**: Creating an interface for card selection while preventing invalid states (duplicate cards, incorrect hand sizes).
 
 ## Deployment
 

@@ -42,10 +42,10 @@ export function DeckDialog({
       onClose={onClose}
     >
       <DialogBackdrop className="fixed inset-0 bg-black/40" />
-      <div className="fixed inset-0 z-10 w-screen max-h-screen p-4">
+      <div className="fixed inset-0 z-10 w-screen max-h-screen p-4 flex items-center justify-center">
         <DialogPanel
           transition
-          className="flex flex-col w-full max-h-full rounded-xl bg-teal-900 p-6 duration-300 ease-out data-[closed]:transform-[scale(95%)] data-[closed]:opacity-0"
+          className="flex flex-col w-full max-h-full max-w-[1220px] mx-auto rounded-xl bg-teal-900 p-6 duration-300 ease-out data-[closed]:transform-[scale(95%)] data-[closed]:opacity-0"
         >
           <div className="flex justify-between items-start">
             <DialogTitle
