@@ -12,6 +12,7 @@ Live demo: [https://poker-hands-evaluator.netlify.app](https://poker-hands-evalu
 - Responsive design
 - Visualization of winning hands and rankings
 - Test coverage with both unit and E2E tests
+- GitHub Actions CI workflow for linting and testing new changes
 - Perfect Lighthouse scores on Performance, Accessibility, and Best Practices audits
 
 ![Lighthouse scores](https://poker-hands-evaluator.netlify.app/lighthouse.png)
