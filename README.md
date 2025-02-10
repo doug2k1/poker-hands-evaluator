@@ -20,7 +20,7 @@ Live demo: [https://poker-hands-evaluator.netlify.app](https://poker-hands-evalu
 
 ### Prerequisites
 
-- Node.js (v23 or higher recommended)
+- Node.js (v22 or higher recommended)
 - npm or yarn
 
 ### Installation
