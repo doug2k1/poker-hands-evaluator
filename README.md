@@ -110,4 +110,3 @@ The app is deployed to Netlify automatically when a PR is merged into the main b
 - Improve styles (shadows, gradients, etc.)
 - Better animations (Motion library)
 - Code-split the deck dialog component to reduce the initial bundle size
-- Add CI pipeline with tests and linting
